@@ -1,0 +1,36 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091"
+    },
+    "version": "v1.0.0",
+    "id": "imashowcaser.youtube-news",
+    "name": "YouTube News",
+    "developer": "Imashowcaser",
+    "description": "Los últimos videos de tu canal de Geometry Dash favorito, dentro del juego.",
+    "dependencies": {
+        "geode.node-ids": ">=v1.23.0"
+    },
+    "settings": {
+        "channel-url": {
+            "type": "string",
+            "name": "URL del canal",
+            "description": "Pega un enlace como https://youtube.com/@usuario o https://youtube.com/channel/UC...",
+            "default": "https://youtube.com"
+        },
+        "max-videos": {
+            "type": "int",
+            "name": "Máximo de videos",
+            "description": "Cantidad de videos a mostrar. El feed de YouTube solo entrega los 15 más recientes.",
+            "default": 10,
+            "min": 1,
+            "max": 20
+        },
+        "replace-original-news": {
+            "type": "bool",
+            "name": "Reemplazar botón News original",
+            "description": "Si está activo, oculta el botón News nativo en MenuLayer.",
+            "default": true
+        }
+    }
+}
