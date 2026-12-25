@@ -222,9 +222,11 @@ namespace {
     }
 }
 
+namespace ytnews {
+
 // ---------- Popup estilo News ----------
 
-class NewsPopup : public geode::Popup {
+class YTNewsPopup : public geode::Popup {
 protected:
     static constexpr float WIDTH = 410.f;
     static constexpr float HEIGHT = 295.f;
@@ -294,13 +296,13 @@ protected:
         m_mainLayer->addChild(navMenu, 5);
 
         auto prevSpr = CCSprite::createWithSpriteFrameName("GJ_arrow_01_001.png");
-        m_prevBtn = CCMenuItemSpriteExtra::create(prevSpr, this, menu_selector(NewsPopup::onPrev));
+        m_prevBtn = CCMenuItemSpriteExtra::create(prevSpr, this, menu_selector(YTNewsPopup::onPrev));
         m_prevBtn->setPosition({ 14.f, size.height / 2.f });
         navMenu->addChild(m_prevBtn);
 
         auto nextSpr = CCSprite::createWithSpriteFrameName("GJ_arrow_01_001.png");
         nextSpr->setFlipX(true);
-        m_nextBtn = CCMenuItemSpriteExtra::create(nextSpr, this, menu_selector(NewsPopup::onNext));
+        m_nextBtn = CCMenuItemSpriteExtra::create(nextSpr, this, menu_selector(YTNewsPopup::onNext));
         m_nextBtn->setPosition({ WIDTH - 14.f, size.height / 2.f });
         navMenu->addChild(m_nextBtn);
 
@@ -354,7 +356,7 @@ protected:
             return;
         }
 
-        WeakRef<NewsPopup> weak = this;
+        WeakRef<YTNewsPopup> weak = this;
         m_pageTask.spawn(
             makeRequest().get("https://www.youtube.com" + *path),
             [weak](web::WebResponse res) {
@@ -377,7 +379,7 @@ protected:
 
     void fetchFeed(std::string const& id) {
         ++m_feedAttempts;
-        WeakRef<NewsPopup> weak = this;
+        WeakRef<YTNewsPopup> weak = this;
         m_feedTask.spawn(
             makeRequest().get(FEED_URL + id),
             [weak, id](web::WebResponse res) {
@@ -454,7 +456,7 @@ protected:
         }
 
         m_thumbBtn = CCMenuItemSpriteExtra::create(
-            placeholder, this, menu_selector(NewsPopup::onRequestOpenVideo)
+            placeholder, this, menu_selector(YTNewsPopup::onRequestOpenVideo)
         );
         menu->addChild(m_thumbBtn);
         m_thumbContainer->addChild(menu);
@@ -462,7 +464,7 @@ protected:
         if (video.thumbnailUrl.empty()) return;
 
         size_t const expectedIndex = m_index;
-        WeakRef<NewsPopup> weak = this;
+        WeakRef<YTNewsPopup> weak = this;
         m_thumbTask.spawn(
             makeRequest().get(video.thumbnailUrl),
             [weak, expectedIndex, TW, TH](web::WebResponse res) {
@@ -506,7 +508,7 @@ protected:
                 auto menu = CCMenu::create();
                 menu->setPosition({ 0.f, 0.f });
                 auto btn = CCMenuItemSpriteExtra::create(
-                    sprite, self.data(), menu_selector(NewsPopup::onRequestOpenVideo)
+                    sprite, self.data(), menu_selector(YTNewsPopup::onRequestOpenVideo)
                 );
                 menu->addChild(btn);
                 self->m_thumbContainer->addChild(menu);
@@ -546,8 +548,8 @@ protected:
     }
 
 public:
-    static NewsPopup* create() {
-        auto ret = new NewsPopup();
+    static YTNewsPopup* create() {
+        auto ret = new YTNewsPopup();
         if (ret->init()) {
             ret->autorelease();
             return ret;
@@ -556,6 +558,8 @@ public:
         return nullptr;
     }
 };
+
+} // namespace ytnews
 
 // ---------- Botón en el menú principal ----------
 
@@ -586,6 +590,8 @@ class $modify(NewsMenuLayer, MenuLayer) {
     }
 
     void onYouTubeNews(CCObject*) {
-        NewsPopup::create()->show();
+        if (auto popup = ytnews::YTNewsPopup::create()) {
+            popup->show();
+        }
     }
 };
